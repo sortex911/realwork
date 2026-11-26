@@ -195,7 +195,7 @@ const GalleryModal = ({ project, onClose, getCatName }) => {
           </div>
         )}
 
-        <button className="close-gallery-floating" onClick={onClose} style={{ zIndex: 10 }}>
+        <button className="close-gallery-floating" onClick={onClose} aria-label="Close gallery" style={{ zIndex: 10 }}>
           &times;
         </button>
       </div>
@@ -320,6 +320,8 @@ const CategoryTab = memo(({ cat, activeCategory, onClick }) => (
   <button
     className={`tab-btn ${activeCategory === cat.id ? 'active' : ''}`}
     onClick={() => onClick(cat.id)}
+    aria-label={`Filter by ${cat.name}`}
+    aria-pressed={activeCategory === cat.id}
   >
     {cat.name}
   </button>

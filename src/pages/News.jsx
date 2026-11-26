@@ -231,6 +231,7 @@ const News = () => {
             />
             <button
               onClick={() => setSelectedImg(null)}
+              aria-label="Close image"
               style={{
                 position: 'absolute',
                 top: '40px', right: '40px',

@@ -85,10 +85,18 @@ const ServiceCard = ({ images, title, description, icon }) => {
         
         {/* Carousel Navigation */}
         <div className="service-card-nav">
-          <button className="service-nav-btn" onClick={(e) => { e.stopPropagation(); changeImage(-1); }}>
+          <button
+            className="service-nav-btn"
+            aria-label="Previous image"
+            onClick={(e) => { e.stopPropagation(); changeImage(-1); }}
+          >
             <ChevronLeft size={20} />
           </button>
-          <button className="service-nav-btn" onClick={(e) => { e.stopPropagation(); changeImage(1); }}>
+          <button
+            className="service-nav-btn"
+            aria-label="Next image"
+            onClick={(e) => { e.stopPropagation(); changeImage(1); }}
+          >
             <ChevronRight size={20} />
           </button>
         </div>

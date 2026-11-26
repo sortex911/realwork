@@ -299,6 +299,7 @@ His project experience spans residential landscapes, resorts, parks, schools, he
               <button
                 className="founder-modal-close"
                 onClick={() => setSelectedFounder(null)}
+                aria-label="Close founder profile"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -341,7 +342,7 @@ His project experience spans residential landscapes, resorts, parks, schools, he
             <div className="gallery-container" data-lenis-prevent>
               <div className="team-gallery-header">
                 <h2 className="section-title">Our Dedicated Team</h2>
-                <button onClick={() => setShowGallery(false)} className="close-gallery-btn">
+                <button onClick={() => setShowGallery(false)} className="close-gallery-btn" aria-label="Close team gallery">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
