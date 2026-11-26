@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { m, AnimatePresence } from 'framer-motion';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
@@ -81,6 +82,16 @@ His project experience spans residential landscapes, resorts, parks, schools, he
 
   return (
     <>
+      <Helmet>
+        <title>About Us | Green Realm Landscape — Kerala's Leading Landscape Firm</title>
+        <meta name="description" content="Meet the team behind Green Realm Landscape. Award-winning landscape architects and designers based in Kerala, delivering stunning outdoor spaces across Kochi, Thrissur, and Bangalore." />
+        <meta name="keywords" content="Green Realm Landscape about, landscape architects Kerala, landscape design team, Green Realm founders, landscaping firm Kerala" />
+        <link rel="canonical" href="https://www.greenrealmlandscape.com/about" />
+        <meta property="og:title" content="About Us | Green Realm Landscape" />
+        <meta property="og:description" content="Meet the award-winning landscape architects and designers at Green Realm Landscape, Kerala." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/about" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div className="hero about-hero">
         <LazyVideo 
           src="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto/f_auto/v1778670424/about-hero_w7z2fs.mp4" 

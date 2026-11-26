@@ -75,6 +75,33 @@ const Home = () => {
         <meta name="description" content="Green Realm Landscape is the best landscape firm in Kerala. We specialize in tropical landscaping, butterfly gardens, and Miyawaki forests. Hire the best landscape consultants today." />
         <meta name="keywords" content="best landscaping website, best Landscape Architects in kerala, Landscape Architects Kerala, Best Landscape Firm in Kerala, Tropical Landscaper kerala, Best Tropical Consultant in Kerala, Best Landscaper, Butterfly garden Kerala, Miyawaki Kerala, best Landscape consultant kerala, Best Landscape Designers kerala" />
         <link rel="canonical" href="https://www.greenrealmlandscape.com/" />
+        <meta property="og:title" content="Best Landscape Architects & Designers in Kerala | Green Realm" />
+        <meta property="og:description" content="Green Realm Landscape — Kerala's premier landscape architecture firm. Tropical gardens, butterfly gardens, Miyawaki forests and sustainable outdoor spaces." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Green Realm Landscape" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Best Landscape Architects & Designers in Kerala | Green Realm" />
+        <meta name="twitter:description" content="Kerala's premier landscape architecture firm — tropical gardens, butterfly gardens, and Miyawaki forests." />
+        <script type="application/ld+json">{`
+          {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": "Green Realm Landscape",
+            "description": "Kerala's premier landscape architecture firm specializing in tropical landscaping, butterfly gardens, and Miyawaki forests.",
+            "url": "https://www.greenrealmlandscape.com",
+            "telephone": "+919072047272",
+            "email": "greenrealmlandscape@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kochi",
+              "addressRegion": "Kerala",
+              "addressCountry": "IN"
+            },
+            "areaServed": ["Kochi", "Thrissur", "Bangalore"],
+            "serviceType": ["Landscape Architecture", "Butterfly Garden", "Miyawaki Forest", "Terrace Garden", "Tropical Landscaping"]
+          }
+        `}</script>
       </Helmet>
       <div className="hero home-hero" style={{ background: 'transparent' }}>
         <LazyVideo

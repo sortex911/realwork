@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import FadeUp from '../components/FadeUp';
 import { ContainerScroll, CardSticky } from '../components/CardsStack';
 import { AuroraHero } from '../components/AuroraHero';
@@ -35,6 +36,16 @@ const Procedure = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Our Procedure | Green Realm Landscape — How We Work</title>
+        <meta name="description" content="Learn about Green Realm Landscape's professional workflow — from landscape consultation and design to execution and handover. Download our company profile and procedure document." />
+        <meta name="keywords" content="landscape design procedure Kerala, Green Realm workflow, landscape architecture process, landscaping consultation Kerala, Green Realm profile" />
+        <link rel="canonical" href="https://www.greenrealmlandscape.com/procedure" />
+        <meta property="og:title" content="Our Procedure | Green Realm Landscape" />
+        <meta property="og:description" content="Discover how Green Realm Landscape delivers premium landscaping — from consultation to handover." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/procedure" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div style={{ position: 'relative', height: '50vh', width: '100vw', overflow: 'hidden' }}>
         <ImagesSlider
           images={[

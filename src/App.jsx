@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
-import { HashRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -81,10 +82,11 @@ import { domAnimation, LazyMotion } from 'framer-motion';
 // ─── App ─────────────────────────────────────────────────────────────────────
 function App() {
   return (
+    <HelmetProvider>
     <AuthProvider>
       <LazyMotion features={domAnimation}>
         <SmoothScroll>
-          <Router>
+          <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <ScrollToTop />
             <ContentProtection />
 
@@ -121,6 +123,7 @@ function App() {
         </SmoothScroll>
       </LazyMotion>
     </AuthProvider>
+    </HelmetProvider>
   );
 }
 

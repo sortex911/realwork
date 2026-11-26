@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, memo, useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
 import { m, AnimatePresence } from 'framer-motion';
@@ -469,6 +470,16 @@ const Portfolio = () => {
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
     <div className="portfolio-page">
+      <Helmet>
+        <title>Portfolio | Green Realm Landscape — Landscape Architecture Projects Kerala</title>
+        <meta name="description" content="Explore Green Realm Landscape's portfolio of premium landscape projects across Kerala and Bangalore — terrace gardens, butterfly gardens, Miyawaki forests, and outdoor living spaces." />
+        <meta name="keywords" content="landscape portfolio Kerala, landscape projects Kochi, terrace garden Kerala, butterfly garden project, Miyawaki forest Kerala, outdoor design portfolio" />
+        <link rel="canonical" href="https://www.greenrealmlandscape.com/portfolio" />
+        <meta property="og:title" content="Portfolio | Green Realm Landscape" />
+        <meta property="og:description" content="Premium landscape architecture projects across Kerala — terrace gardens, butterfly gardens, and Miyawaki forests." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/portfolio" />
+        <meta property="og:type" content="website" />
+      </Helmet>
 
       <div className="portfolio-hero">
         <LazyVideo 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import FadeUp from '../components/FadeUp';
@@ -70,6 +71,16 @@ const Contact = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Contact Us | Green Realm Landscape — Kochi, Thrissur, Bangalore</title>
+        <meta name="description" content="Get in touch with Green Realm Landscape. Contact our landscape architects in Kochi, Thrissur, or Bangalore. Call +91 90720 47272 or email greenrealmlandscape@gmail.com." />
+        <meta name="keywords" content="contact Green Realm Landscape, landscape architect contact Kerala, landscaping inquiry Kochi, landscape design Thrissur, landscape Bangalore" />
+        <link rel="canonical" href="https://www.greenrealmlandscape.com/contact" />
+        <meta property="og:title" content="Contact Us | Green Realm Landscape" />
+        <meta property="og:description" content="Contact Green Realm Landscape — Kochi, Thrissur, Bangalore. Call +91 90720 47272." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/contact" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div style={{
         position: 'relative',
         height: '100vh',

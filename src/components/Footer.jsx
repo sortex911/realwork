@@ -1,13 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
 
 const Footer = () => {
-  const productLinks = ["Landscape consultation ", "Landscape Execution ", "Landscape Maintenance"];
+  const productLinks = ["Landscape Consultation", "Landscape Execution", "Landscape Maintenance"];
   const companyLinks  = [
-    { label: "About",    href: "#/about" },
-    { label: "Portfolio",href: "#/portfolio" },
-    { label: "News",     href: "#/news" },
-    { label: "Contact",  href: "#/contact" },
+    { label: "About",     to: "/about" },
+    { label: "Portfolio", to: "/portfolio" },
+    { label: "News",      to: "/news" },
+    { label: "Contact",   to: "/contact" },
   ];
 
 
@@ -87,10 +88,7 @@ const Footer = () => {
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
               {productLinks.map(link => (
                 <li key={link}>
-                  <a href="#" style={{ fontSize: "14px", color: "#6b7280", textDecoration: "none", transition: "color 0.2s" }}
-                    onMouseEnter={e => e.currentTarget.style.color = "#0f172a"}
-                    onMouseLeave={e => e.currentTarget.style.color = "#6b7280"}
-                  >{link}</a>
+                  <span style={{ fontSize: "14px", color: "#6b7280" }}>{link}</span>
                 </li>
               ))}
             </ul>
@@ -102,12 +100,12 @@ const Footer = () => {
               Company
             </h3>
             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "12px" }}>
-              {companyLinks.map(({ label, href }) => (
+              {companyLinks.map(({ label, to }) => (
                 <li key={label}>
-                  <a href={href} style={{ fontSize: "14px", color: "#6b7280", textDecoration: "none", transition: "color 0.2s" }}
+                  <Link to={to} style={{ fontSize: "14px", color: "#6b7280", textDecoration: "none", transition: "color 0.2s" }}
                     onMouseEnter={e => e.currentTarget.style.color = "#0f172a"}
                     onMouseLeave={e => e.currentTarget.style.color = "#6b7280"}
-                  >{label}</a>
+                  >{label}</Link>
                 </li>
               ))}
             </ul>
@@ -130,12 +128,15 @@ const Footer = () => {
             © 2026  GREEN REALM LANDSCAPE. All rights reserved.
           </p>
           <div style={{ display: "flex", gap: "24px" }}>
-            {["Terms and Conditions", "Privacy Policy"].map(txt => (
-              <a key={txt} href="#/procedure"
+            {[
+              { txt: "Terms and Conditions", to: "/procedure" },
+              { txt: "Privacy Policy", to: "/procedure" },
+            ].map(({ txt, to }) => (
+              <Link key={txt} to={to}
                 style={{ fontSize: "12px", color: "#9ca3af", textDecoration: "none", transition: "color 0.2s" }}
                 onMouseEnter={e => e.currentTarget.style.color = "#0f172a"}
                 onMouseLeave={e => e.currentTarget.style.color = "#9ca3af"}
-              >{txt}</a>
+              >{txt}</Link>
             ))}
           </div>
         </div>

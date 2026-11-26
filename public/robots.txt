@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /control-panel-9x7k2-hidden
+
+Sitemap: https://www.greenrealmlandscape.com/sitemap.xml

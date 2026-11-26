@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import FadeUp from '../components/FadeUp';
 import '../styles/news.css';
 import { m, AnimatePresence } from 'framer-motion';
@@ -48,6 +49,16 @@ const News = () => {
 
   return (
     <>
+      <Helmet>
+        <title>News & Media | Green Realm Landscape — Kerala Landscape Design Updates</title>
+        <meta name="description" content="Latest news, publications, media interviews, and online features from Green Realm Landscape — Kerala's premier landscape architecture firm." />
+        <meta name="keywords" content="Green Realm news, landscape design news Kerala, landscape architecture publications, Green Realm media, landscaping features Kerala" />
+        <link rel="canonical" href="https://www.greenrealmlandscape.com/news" />
+        <meta property="og:title" content="News & Media | Green Realm Landscape" />
+        <meta property="og:description" content="Latest news, publications, and media coverage from Green Realm Landscape, Kerala." />
+        <meta property="og:url" content="https://www.greenrealmlandscape.com/news" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <div style={{
         position: 'relative',
         height: '100vh',
