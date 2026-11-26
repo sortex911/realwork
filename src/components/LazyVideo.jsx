@@ -58,36 +58,16 @@ const LazyVideo = ({
   useEffect(() => {
     if (isInView && videoRef.current && !isImage) {
       const video = videoRef.current;
-      
-      const onLoadedMetadata = () => console.log(`[Safari Video] loadedmetadata for ${source}`);
-      const onLoadedData = () => console.log(`[Safari Video] loadeddata for ${source}`);
-      const onCanPlay = () => console.log(`[Safari Video] canplay for ${source}`);
-      const onPlay = () => console.log(`[Safari Video] play for ${source}`);
-      const onError = (e) => console.error(`[Safari Video] error for ${source}:`, video.error);
-
-      video.addEventListener('loadedmetadata', onLoadedMetadata);
-      video.addEventListener('loadeddata', onLoadedData);
-      video.addEventListener('canplay', onCanPlay);
-      video.addEventListener('play', onPlay);
-      video.addEventListener('error', onError);
 
       video.load();
       if (autoPlay) {
         const playPromise = video.play();
         if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.error(`[Safari Video] autoplay prevented error for ${source}:`, err);
+          playPromise.catch(() => {
+            // Autoplay was prevented — poster shown instead
           });
         }
       }
-
-      return () => {
-        video.removeEventListener('loadedmetadata', onLoadedMetadata);
-        video.removeEventListener('loadeddata', onLoadedData);
-        video.removeEventListener('canplay', onCanPlay);
-        video.removeEventListener('play', onPlay);
-        video.removeEventListener('error', onError);
-      };
     }
   }, [isInView, source, isImage, autoPlay]);
 

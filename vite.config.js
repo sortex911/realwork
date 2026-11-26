@@ -18,18 +18,24 @@ export default defineConfig({
       compress: {
         drop_console: true,
         drop_debugger: true,
+        pure_funcs: ['console.log', 'console.info', 'console.debug'],
+        passes: 2,
       },
+      mangle: true,
     },
     rollupOptions: {
       output: {
         manualChunks: {
-          // ─── Vendor splits ─────────────────────────────────────────
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
           'vendor-firebase': ['firebase/app', 'firebase/firestore', 'firebase/auth'],
           'vendor-motion': ['framer-motion'],
           'vendor-icons': ['react-icons', 'lucide-react'],
           'vendor-utils': ['lenis', 'gsap', '@gsap/react'],
         },
+        // Better cache busting with content hashes
+        chunkFileNames: 'assets/[name]-[hash].js',
+        entryFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash].[ext]',
       },
     },
   },
