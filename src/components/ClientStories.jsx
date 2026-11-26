@@ -131,8 +131,8 @@ const TestimonialCard = ({ testimonial }) => (
     <p className="testimonial-text">{testimonial.text}</p>
     <div className="testimonial-footer">
       <div className="testimonial-info">
-        <h4 className="testimonial-name">{testimonial.name}</h4>
-        <span className="testimonial-role">{testimonial.role}</span>
+        <h4 className="testimonial-name" style={{ color: '#1a1a1a' }}>{testimonial.name}</h4>
+        <span className="testimonial-role" style={{ color: '#4a5568' }}>{testimonial.role}</span>
       </div>
     </div>
   </div>

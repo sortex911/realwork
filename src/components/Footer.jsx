@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
 
@@ -124,7 +124,7 @@ const Footer = () => {
           flexWrap: "wrap",
           gap: "12px",
         }}>
-          <p style={{ fontSize: "12px", color: "#9ca3af", margin: 0 }}>
+          <p style={{ fontSize: "12px", color: "#4b5563", margin: 0 }}>
             © 2026  GREEN REALM LANDSCAPE. All rights reserved.
           </p>
           <div style={{ display: "flex", gap: "24px" }}>

@@ -45,8 +45,8 @@ const Navbar = () => {
   return (
     <header className="header">
       <div className="logo-container">
-        <Link to="/">
-          <video autoPlay muted loop playsInline className="logo-video">
+        <Link to="/" aria-label="Green Realm Landscape — Go to homepage">
+          <video autoPlay muted loop playsInline className="logo-video" aria-hidden="true">
             <source src="assets/logo/pre-comp-3.mov" type="video/quicktime" />
             <source src="assets/logo/pre-comp-3.mp4" type="video/mp4" />
           </video>

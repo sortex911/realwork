@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect, lazy, Suspense } from 'react';
+﻿import React, { useRef, useState, useEffect, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import FadeUp from '../components/FadeUp';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
@@ -115,9 +115,7 @@ const Home = () => {
           playsInline={true}
         />
         <FadeUp className="hero-content" ref={containerRef} style={{ position: 'relative', background: 'transparent' }}>
-          <h1 className="hero-title" style={{ color: '#ffffff', textAlign: 'left', width: '100%' }}>
-            <br />
-            {!isMobile && firstComplete && (
+          <h1 className="hero-title" style={{ color: '#ffffff', textAlign: 'left', width: '100%' }}>{!isMobile && firstComplete ? (
               <Typewriter
                 words={['Let’s celebrate landscape']}
                 speed={100}
@@ -127,8 +125,7 @@ const Home = () => {
                 cursorChar="_"
                 mode="typewriter"
               />
-            )}
-          </h1>
+            ) : (<span>Let's celebrate landscape</span>)}</h1>
           <p className="hero-subtitle"></p>
         </FadeUp>
       </div>
