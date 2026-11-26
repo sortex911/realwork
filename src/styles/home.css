@@ -1,5 +1,5 @@
 /* Home Specific Styles */
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Alex+Brush&family=Dancing+Script:wght@500;600;700&display=swap');
+/* Google Fonts loaded via index.html preload for non-render-blocking */
 
 /* Recent News */
 .section-header {

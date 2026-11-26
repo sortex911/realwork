@@ -87,13 +87,12 @@ const GooeyNav = ({
     const containerRect = containerRef.current.getBoundingClientRect();
     const pos = element.getBoundingClientRect();
 
-    const styles = {
-      left: `${pos.x - containerRect.x}px`,
-      top: `${pos.y - containerRect.y}px`,
-      width: `${pos.width}px`,
-      height: `${pos.height}px`
-    };
-    Object.assign(filterRef.current.style, styles);
+    const x = pos.x - containerRect.x;
+    const y = pos.y - containerRect.y;
+    // Use transform instead of left/top for composited (GPU) animation
+    filterRef.current.style.transform = `translate(${x}px, ${y}px)`;
+    filterRef.current.style.width = `${pos.width}px`;
+    filterRef.current.style.height = `${pos.height}px`;
   };
 
   const handleClick = (e, index) => {
