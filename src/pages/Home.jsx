@@ -1,4 +1,4 @@
-﻿import React, { useRef, useState, useEffect, lazy, Suspense } from 'react';
+import React, { useRef, useState, useEffect, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import FadeUp from '../components/FadeUp';
 import { collection, query, where, onSnapshot } from 'firebase/firestore';
@@ -107,7 +107,8 @@ const Home = () => {
         <LazyVideo
           src="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto/v1778673236/Videoo_27.m4v_1_vqkyfp.mp4"
           mobileSrc="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto/v1778670424/mobilehero_r0yhwd.mp4"
-          poster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto,w_828,so_0/v1778670424/mobilehero_r0yhwd.jpg"
+          poster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto,w_1280,so_0/v1778673236/Videoo_27.m4v_1_vqkyfp.jpg"
+          mobilePoster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto,w_828,so_0/v1778670424/mobilehero_r0yhwd.jpg"
           className="hero-bg"
           autoPlay={true}
           muted={true}
@@ -126,7 +127,6 @@ const Home = () => {
                 mode="typewriter"
               />
             ) : (<span>Let's celebrate landscape</span>)}</h1>
-          <p className="hero-subtitle"></p>
         </FadeUp>
       </div>
 

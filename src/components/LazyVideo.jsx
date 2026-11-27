@@ -13,6 +13,7 @@ const LazyVideo = ({
   src, 
   mobileSrc, 
   poster, 
+  mobilePoster,
   className = '', 
   autoPlay = true, 
   muted = true, 
@@ -22,14 +23,17 @@ const LazyVideo = ({
 }) => {
   const videoRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isPortraitMobile, setIsPortraitMobile] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.innerHeight > window.innerWidth && window.innerWidth <= 1024;
+  });
 
   useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
+    const checkViewport = () => {
+      setIsPortraitMobile(window.innerHeight > window.innerWidth && window.innerWidth <= 1024);
     };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
+    checkViewport();
+    window.addEventListener('resize', checkViewport);
     
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -46,12 +50,14 @@ const LazyVideo = ({
     }
 
     return () => {
-      window.removeEventListener('resize', checkMobile);
+      window.removeEventListener('resize', checkViewport);
       observer.disconnect();
     };
   }, [threshold]);
 
-  const source = (isMobile && mobileSrc) ? mobileSrc : src;
+  const useMobileAsset = isPortraitMobile && mobileSrc;
+  const source = useMobileAsset ? mobileSrc : src;
+  const activePoster = (useMobileAsset && mobilePoster) ? mobilePoster : poster;
   const isImage = source && /\.(jpg|jpeg|png|webp|avif|gif)$/i.test(source);
 
   // Safari requires explicit .load() when dynamically adding <source> elements
@@ -88,7 +94,7 @@ const LazyVideo = ({
     <video
       ref={videoRef}
       className={className}
-      poster={poster}
+      poster={activePoster}
       autoPlay={autoPlay && isInView}
       muted={muted}
       loop={loop}

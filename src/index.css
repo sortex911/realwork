@@ -120,13 +120,23 @@ a {
   position: relative;
   width: 100%;
   height: 100svh; /* svh = small viewport height, handles mobile browser bars */
-  min-height: 100vh;
+  min-height: 480px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 0 2% 8vh 2%;
+  padding: 0 2% 6vh 2%;
   overflow: hidden;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .hero-bg,
@@ -137,6 +147,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: left top;
   z-index: -1;
   pointer-events: none;
 }
@@ -147,7 +158,6 @@ a {
   max-width: 900px;
   color: var(--color-white);
   padding-left: 20px;
-  /* Ensure it never goes behind navbar */
   padding-bottom: 0;
 }
 
@@ -155,10 +165,11 @@ a {
   font-family: var(--font-sans);
   font-size: clamp(1.4rem, 4vw, 3rem);
   font-weight: 500;
-  margin-bottom: 0.5rem;
-  line-height: 1.1;
+  margin-bottom: 0;
+  line-height: 1.15;
   white-space: normal;
   word-break: break-word;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .hero-subtitle {
@@ -222,29 +233,27 @@ section {
   }
 }
 
-/* Global Mobile Fixes */
+/* Global Mobile & Ratio-Safe Hero Fixes */
 @media (max-width: 768px) {
   .header {
-    padding: 0 !important;
+    padding: 8px 0 0 !important;
     margin: 0 !important;
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 0;
     background: transparent;
     top: 0 !important;
     left: 0;
     width: 100%;
-    align-items: flex-start;
-    padding-top: 6px !important;
+    align-items: center;
   }
 
   .logo-container {
-    width: 120px;
-    height: 40px;
-    margin: 0 8px 0 auto !important;
+    width: 0;
+    height: 0;
+    margin: 0 !important;
     padding: 0 !important;
-    overflow: visible;
-    order: 2;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .nav-controls {
@@ -252,34 +261,30 @@ section {
     justify-content: center;
     margin: 0 !important;
     padding: 0 !important;
-    order: 1;
-    flex: 0 0 100%;
-  }
-
-  .hero {
-    height: 100svh;
-    min-height: 100vh;
-    padding: 0 4% 5vh 4%;
-  }
-
-  .hero-title {
-    font-size: clamp(1.3rem, 5.5vw, 2rem);
-    white-space: normal;
-    word-break: break-word;
-    max-width: 100%;
   }
 
   .home-hero {
+    height: 100svh;
+    min-height: 0;
+    padding: 0 4% max(14px, 2svh) 4%;
     align-items: flex-start;
     text-align: left;
     background: #000;
+  }
+
+  .home-hero .hero-title {
+    font-size: clamp(1.05rem, 4.3vw, 1.65rem);
+    white-space: normal;
+    word-break: break-word;
+    max-width: 100%;
+    margin-bottom: 0;
   }
 
   .home-hero .hero-bg {
     width: 100% !important;
     left: 0 !important;
     object-fit: cover !important;
-    object-position: center center !important;
+    object-position: left bottom !important;
     will-change: transform;
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
@@ -288,7 +293,7 @@ section {
   }
 
   .home-hero .hero-content {
-    padding-left: 16px;
+    padding-left: 4px;
     align-items: flex-start;
     width: 100%;
     max-width: 100%;
@@ -296,7 +301,7 @@ section {
   }
 }
 
-/* Tablet / iPad fixes */
+/* Portrait Tablets / iPads (769px - 1024px) */
 @media (min-width: 769px) and (max-width: 1024px) {
   .header {
     padding: 12px 24px;
@@ -307,33 +312,55 @@ section {
     height: 50px;
   }
 
-  .hero {
+  .home-hero {
     height: 100svh;
-    min-height: 100vh;
-    padding: 0 3% 10vh 3%;
+    min-height: 0;
+    padding: 0 4% max(18px, 2.5svh) 4%;
   }
 
-  .hero-title {
-    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  .home-hero .hero-title {
+    font-size: clamp(1.35rem, 3vw, 2.1rem);
+    margin-bottom: 0;
   }
 
   .home-hero .hero-content {
-    max-width: 80%;
+    padding-left: 8px;
+    max-width: 85%;
+  }
+}
+
+/* Any Portrait Viewport (phones + portrait iPads) anchors mobile video left-bottom so GREEN REALM never clips */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .home-hero .hero-bg {
+    object-position: left bottom !important;
+  }
+}
+
+/* Landscape Mobile & Short Viewports use horizontal desktop video anchored left-top */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .home-hero {
+    height: 100svh;
+    min-height: 0;
+    padding: 0 3% max(12px, 3svh) 3%;
+  }
+
+  .home-hero .hero-bg {
+    object-position: left top !important;
+  }
+
+  .home-hero .hero-title {
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    margin-bottom: 0;
   }
 }
 
 /* Small phones (≤ 390px) */
 @media (max-width: 390px) {
-  .logo-container {
-    width: 100px;
-    height: 34px;
+  .home-hero .hero-title {
+    font-size: clamp(1rem, 4.3vw, 1.4rem);
   }
 
-  .hero-title {
-    font-size: clamp(1.1rem, 5vw, 1.5rem);
-  }
-
-  .hero {
-    padding: 0 4% 12vh 4%;
+  .home-hero {
+    padding: 0 4% max(12px, 1.8svh) 4%;
   }
 }
