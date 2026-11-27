@@ -236,10 +236,11 @@ section {
   }
 
   .logo-container {
-    width: 60px;
-    height: 20px;
-    margin: 0 auto !important;
+    width: 120px;
+    height: 40px;
+    margin: 4px auto 0 !important;
     padding: 0 !important;
+    overflow: visible;
   }
 
   .nav-controls {
@@ -291,6 +292,15 @@ section {
 
 /* Tablet / iPad fixes */
 @media (min-width: 769px) and (max-width: 1024px) {
+  .header {
+    padding: 12px 24px;
+  }
+
+  .logo-container {
+    width: 130px;
+    height: 50px;
+  }
+
   .hero {
     height: 100svh;
     min-height: 100vh;
@@ -308,6 +318,11 @@ section {
 
 /* Small phones (≤ 390px) */
 @media (max-width: 390px) {
+  .logo-container {
+    width: 100px;
+    height: 34px;
+  }
+
   .hero-title {
     font-size: clamp(1.1rem, 5vw, 1.5rem);
   }
