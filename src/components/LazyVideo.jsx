@@ -2,58 +2,65 @@ import React, { useRef, useState, useEffect } from 'react';
 
 /**
  * LazyVideo Component
- * 
+ *
  * Features:
- * - Intersection Observer for lazy loading
- * - Mobile/Desktop source switching
+ * - Intersection Observer for lazy loading (skipped when priority=true)
+ * - Mobile/Desktop source switching without forced synchronous reflow
  * - Low-bandwidth preload strategy
  * - Smooth transition from poster/skeleton
  */
-const LazyVideo = ({ 
-  src, 
-  mobileSrc, 
-  poster, 
+const LazyVideo = ({
+  src,
+  mobileSrc,
+  poster,
   mobilePoster,
-  className = '', 
-  autoPlay = true, 
-  muted = true, 
+  className = '',
+  autoPlay = true,
+  muted = true,
   loop = true,
   playsInline = true,
-  threshold = 0.1
+  threshold = 0.1,
+  priority = false
 }) => {
   const videoRef = useRef(null);
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(priority);
   const [isPortraitMobile, setIsPortraitMobile] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.innerHeight > window.innerWidth && window.innerWidth <= 1024;
   });
 
   useEffect(() => {
-    const checkViewport = () => {
-      setIsPortraitMobile(window.innerHeight > window.innerWidth && window.innerWidth <= 1024);
+    let rafId = null;
+    const handleResize = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const next = window.innerHeight > window.innerWidth && window.innerWidth <= 1024;
+        setIsPortraitMobile((prev) => (prev !== next ? next : prev));
+      });
     };
-    checkViewport();
-    window.addEventListener('resize', checkViewport);
-    
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
 
-    if (videoRef.current) {
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    let observer;
+    if (!priority && videoRef.current) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setIsInView(true);
+            observer.disconnect();
+          }
+        },
+        { threshold }
+      );
       observer.observe(videoRef.current);
     }
 
     return () => {
-      window.removeEventListener('resize', checkViewport);
-      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+      if (observer) observer.disconnect();
     };
-  }, [threshold]);
+  }, [threshold, priority]);
 
   const useMobileAsset = isPortraitMobile && mobileSrc;
   const source = useMobileAsset ? mobileSrc : src;
@@ -100,7 +107,7 @@ const LazyVideo = ({
       loop={loop}
       playsInline={playsInline}
       webkit-playsinline="true"
-      preload={isInView ? "auto" : "none"}
+      preload={priority ? 'metadata' : (isInView ? 'auto' : 'none')}
       onClick={() => {
         // Fallback for Safari if autoPlay was blocked
         if (videoRef.current && videoRef.current.paused) {

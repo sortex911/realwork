@@ -27,7 +27,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
-          'vendor-firebase': ['firebase/app', 'firebase/firestore', 'firebase/auth'],
+          'vendor-firebase': ['firebase/app', 'firebase/firestore'],
           'vendor-motion': ['framer-motion'],
           'vendor-icons': ['react-icons', 'lucide-react'],
           'vendor-utils': ['lenis', 'gsap', '@gsap/react'],

@@ -34,5 +34,5 @@
 }
 
 .opt-img-container img {
-  will-change: opacity, filter;
+  will-change: auto;
 }

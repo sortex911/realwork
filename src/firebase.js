@@ -1,6 +1,5 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
 
 // Firebase Configuration using environment variables
 const firebaseConfig = {
@@ -14,8 +13,7 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 
-// Initialize Services
-export const db      = getFirestore(app);
-export const auth    = getAuth(app);
+// Initialize Firestore (Auth is separated into firebaseAuth.js so public pages avoid loading auth/iframe.js)
+export const db = getFirestore(app);

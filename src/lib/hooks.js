@@ -2,24 +2,25 @@ import { useState, useEffect } from 'react';
 
 /**
  * useMediaQuery Hook
- * 
- * Optimized hook for responsive logic that only triggers re-renders
- * when the media query state actually changes.
+ *
+ * Optimized hook for responsive logic that initializes synchronously
+ * and only triggers re-renders when the media query state actually changes.
  */
 export const useMediaQuery = (query) => {
-  const [matches, setMatches] = useState(false);
+  const [matches, setMatches] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia(query).matches;
+  });
 
   useEffect(() => {
     const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-      setMatches(media.matches);
-    }
-    
-    const listener = () => setMatches(media.matches);
+    setMatches(media.matches);
+
+    const listener = (e) => setMatches(e.matches);
     media.addEventListener('change', listener);
-    
+
     return () => media.removeEventListener('change', listener);
-  }, [query, matches]);
+  }, [query]);
 
   return matches;
 };

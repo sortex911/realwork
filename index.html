@@ -6,18 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Green Realm Landscape | Premium Landscaping Portfolio</title>
     <meta name="description" content="Experience premium landscaping excellence with Green Realm Landscape. Curated outdoor designs, terrace gardens, and sustainable ecosystems." />
-    
-    <!-- Preconnect to external origins -->
+
+    <!-- Preconnect to origins actually used on initial page load (max 4) -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://green-realm-landscape.firebaseapp.com" crossorigin />
-    <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
     <link rel="dns-prefetch" href="https://api.web3forms.com" />
-    <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
+
+    <!-- Preload mobile portrait hero poster for faster LCP -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:eco,f_webp,w_540,so_0/v1778670424/mobilehero_r0yhwd.webp"
+      media="(max-width: 1024px) and (orientation: portrait)"
+      fetchpriority="high"
+    />
 
     <!-- Non-render-blocking Google Fonts load -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Alex+Brush&family=Dancing+Script:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Alex+Brush&family=Dancing+Script:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Alex+Brush&family=Dancing+Script:wght@500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" /></noscript>
 

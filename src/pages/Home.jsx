@@ -105,16 +105,17 @@ const Home = () => {
       <div className="hero home-hero" style={{ background: 'transparent' }}>
         <LazyVideo
           src="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto/v1778673236/Videoo_27.m4v_1_vqkyfp.mp4"
-          mobileSrc="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto/v1778670424/mobilehero_r0yhwd.mp4"
-          poster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto,w_1280,so_0/v1778673236/Videoo_27.m4v_1_vqkyfp.jpg"
-          mobilePoster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto,w_828,so_0/v1778670424/mobilehero_r0yhwd.jpg"
+          mobileSrc="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:eco,f_mp4,w_540,br_800k/v1778670424/mobilehero_r0yhwd.mp4"
+          poster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:good,f_webp,w_1280,so_0/v1778673236/Videoo_27.m4v_1_vqkyfp.webp"
+          mobilePoster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:eco,f_webp,w_540,so_0/v1778670424/mobilehero_r0yhwd.webp"
           className="hero-bg"
+          priority={true}
           autoPlay={true}
           muted={true}
           loop={true}
           playsInline={true}
         />
-        <FadeUp className="hero-content" ref={containerRef} style={{ position: 'relative', background: 'transparent' }}>
+        <div className="hero-content" ref={containerRef} style={{ position: 'relative', background: 'transparent' }}>
           <h1 className="hero-title" style={{ color: '#ffffff', textAlign: 'left', width: '100%' }}>{
               <Typewriter
                 words={['Let’s celebrate landscape']}
@@ -126,7 +127,7 @@ const Home = () => {
                 mode="typewriter"
               />
             }</h1>
-        </FadeUp>
+        </div>
       </div>
 
       <section id="news" className="news-section">
@@ -141,7 +142,7 @@ const Home = () => {
           {news.map((item) => (
             <div key={item.id} className="news-card-minimal" style={{ opacity: 1, padding: '0 20px' }}>
               <div style={{ fontFamily: 'var(--font-serif)', fontSize: '4rem', fontStyle: 'italic', opacity: 0.1, marginBottom: '5px', color: 'var(--color-text)', lineHeight: 1 }}>{item.title}</div>
-              <div style={{ color: 'var(--color-accent)', fontSize: '0.75rem', fontWeight: '600', marginBottom: '1.5rem', letterSpacing: '3px', opacity: 0.7, textTransform: 'uppercase' }}>{item.date}</div>
+              <div style={{ color: 'var(--color-accent)', fontSize: '0.75rem', fontWeight: '600', marginBottom: '1.5rem', letterSpacing: '3px', opacity: 0.9, textTransform: 'uppercase' }}>{item.date}</div>
               <p style={{ fontSize: '1rem', lineHeight: '1.7', color: 'var(--color-text)', opacity: 0.9, margin: '0 auto' }}>{item.text}</p>
             </div>
           ))}

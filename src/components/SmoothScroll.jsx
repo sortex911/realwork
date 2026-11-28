@@ -1,38 +1,46 @@
 import { useEffect } from 'react';
-import Lenis from 'lenis';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
     // Disable smooth scroll on touch devices (mobile/tablets)
-    // Mobile devices have excellent native momentum scrolling.
+    // Mobile devices use native momentum scrolling and avoid loading lenis/gsap.
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouchDevice) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      smoothTouch: false, // Ensure native touch is always preserved
-      touchMultiplier: 2,
-      infinite: false,
-    });
-
+    let lenis;
     let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      ScrollTrigger.update();
-      rafId = requestAnimationFrame(raf);
-    }
+    let cancelled = false;
 
-    rafId = requestAnimationFrame(raf);
+    Promise.all([import('lenis'), import('gsap/ScrollTrigger')]).then(
+      ([{ default: Lenis }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: 'vertical',
+          gestureDirection: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          smoothTouch: false,
+          touchMultiplier: 2,
+          infinite: false,
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          ScrollTrigger.update();
+          rafId = requestAnimationFrame(raf);
+        }
+
+        rafId = requestAnimationFrame(raf);
+      }
+    );
 
     return () => {
-      lenis.destroy();
-      cancelAnimationFrame(rafId);
+      cancelled = true;
+      if (lenis) lenis.destroy();
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -40,4 +48,3 @@ const SmoothScroll = ({ children }) => {
 };
 
 export default SmoothScroll;
-

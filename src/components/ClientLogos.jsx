@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
 import OptimizedImage from './OptimizedImage';
@@ -10,7 +10,7 @@ const WIPE_TIMES = [0, 0.4, 1];
 
 function LogoWaveItem({ logo, index, isWaving, stagger, totalCount, onDone }) {
   return (
-    <motion.div
+    <m.div
       aria-label={`Client Logo ${index + 1}`}
       animate={
         isWaving
@@ -74,7 +74,7 @@ function LogoWaveItem({ logo, index, isWaving, stagger, totalCount, onDone }) {
         objectFit="contain"
         noBg
       />
-    </motion.div>
+    </m.div>
   );
 }
 

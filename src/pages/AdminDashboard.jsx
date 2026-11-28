@@ -8,7 +8,8 @@ import {
   onSnapshot
 } from "firebase/firestore";
 import { signOut } from 'firebase/auth';
-import { db, auth } from '../firebase';
+import { db } from '../firebase';
+import { auth } from '../firebaseAuth';
 import { useAuth } from '../context/AuthContext';
 import {
   addProject, updateProject, deleteProject, updateProjectsOrder,

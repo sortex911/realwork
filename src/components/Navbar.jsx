@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { MoreVertical, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import GooeyNav from './GooeyNav';
 
 const Navbar = () => {
@@ -54,7 +52,7 @@ const Navbar = () => {
       </div>
 
       <div className="nav-controls">
-        <nav className="inline-menu">
+        <div className="inline-menu">
           <GooeyNav
             items={navItems}
             initialActiveIndex={activeIndex !== -1 ? activeIndex : 0}
@@ -62,7 +60,7 @@ const Navbar = () => {
             particleCount={12}
             animationTime={500}
           />
-        </nav>
+        </div>
       </div>
     </header>
   );

@@ -83,16 +83,19 @@ const GooeyNav = ({
   };
 
   const updateEffectPosition = element => {
-    if (!containerRef.current || !filterRef.current) return;
-    const containerRect = containerRef.current.getBoundingClientRect();
-    const pos = element.getBoundingClientRect();
+    if (!containerRef.current || !filterRef.current || !element) return;
+    requestAnimationFrame(() => {
+      if (!containerRef.current || !filterRef.current || !element) return;
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const pos = element.getBoundingClientRect();
 
-    const x = pos.x - containerRect.x;
-    const y = pos.y - containerRect.y;
-    // Use transform instead of left/top for composited (GPU) animation
-    filterRef.current.style.transform = `translate(${x}px, ${y}px)`;
-    filterRef.current.style.width = `${pos.width}px`;
-    filterRef.current.style.height = `${pos.height}px`;
+      const x = pos.x - containerRect.x;
+      const y = pos.y - containerRect.y;
+      // Use transform instead of left/top for composited (GPU) animation
+      filterRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      filterRef.current.style.width = `${pos.width}px`;
+      filterRef.current.style.height = `${pos.height}px`;
+    });
   };
 
   const handleClick = (e, index) => {
@@ -150,11 +153,17 @@ const GooeyNav = ({
 
   return (
     <div className="gooey-nav-container" ref={containerRef}>
-      <nav>
+      <nav aria-label="Primary navigation">
         <ul ref={navRef}>
           {items.map((item, index) => (
             <li key={index} className={activeIndex === index ? 'active' : ''} onClick={e => handleClick(e, index)}>
-              <div onKeyDown={e => handleKeyDown(e, index)} tabIndex={0} style={{ cursor: 'pointer' }}>
+              <div
+                role="button"
+                aria-current={activeIndex === index ? 'page' : undefined}
+                onKeyDown={e => handleKeyDown(e, index)}
+                tabIndex={0}
+                style={{ cursor: 'pointer' }}
+              >
                 {item.label}
               </div>
             </li>

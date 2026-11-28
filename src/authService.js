@@ -1,4 +1,5 @@
-import { auth, db } from "./firebase";
+import { db } from "./firebase";
+import { auth } from "./firebaseAuth";
 import { 
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword,

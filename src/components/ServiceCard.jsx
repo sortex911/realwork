@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import OptimizedImage from './OptimizedImage';
 
@@ -41,7 +41,7 @@ const ServiceCard = ({ images, title, description, icon }) => {
   };
 
   return (
-    <motion.div
+    <m.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
@@ -58,7 +58,7 @@ const ServiceCard = ({ images, title, description, icon }) => {
       <div className="service-card-carousel">
         <AnimatePresence initial={false} custom={direction}>
           {images && images.length > 0 && images[currentIndex] && (
-            <motion.div
+            <m.div
               key={currentIndex}
               custom={direction}
               variants={carouselVariants}
@@ -79,7 +79,7 @@ const ServiceCard = ({ images, title, description, icon }) => {
                 quality={70}
                 className="service-card-img"
               />
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
         
@@ -108,7 +108,7 @@ const ServiceCard = ({ images, title, description, icon }) => {
         <h3 className="service-card-title">{title}</h3>
         <p className="service-card-desc">{description}</p>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

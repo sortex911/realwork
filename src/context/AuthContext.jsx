@@ -12,7 +12,8 @@ import {
   query,
   orderBy
 } from "firebase/firestore";
-import { auth, db } from '../firebase';
+import { db } from '../firebase';
+import { auth } from '../firebaseAuth';
 
 /**
  * AuthContext — role-based access via Firestore users/{uid}

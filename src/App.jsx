@@ -1,16 +1,14 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
-import { HelmetProvider } from 'react-helmet-async';
-import { AuthProvider } from './context/AuthContext';
-import ProtectedRoute from './components/ProtectedRoute';
+import { domAnimation, LazyMotion } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import LoadingSpinner from './components/LoadingSpinner';
+import Home from './pages/Home';
 
-// ─── Lazy-loaded pages (route-level code splitting) ──────────────────────────
-const Home = lazy(() => import('./pages/Home'));
+// ─── Lazy-loaded secondary pages & admin auth (route-level code splitting) ───
 const About = lazy(() => import('./pages/About'));
 const Portfolio = lazy(() => import('./pages/Portfolio'));
 const News = lazy(() => import('./pages/News'));
@@ -18,6 +16,16 @@ const Procedure = lazy(() => import('./pages/Procedure'));
 const Contact = lazy(() => import('./pages/Contact'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
+const AdminAuthLayout = lazy(() =>
+  import('./context/AuthContext').then((mod) => ({
+    default: () => (
+      <mod.AuthProvider>
+        <Outlet />
+      </mod.AuthProvider>
+    ),
+  }))
+);
 
 import SmoothScroll from './components/SmoothScroll';
 import ContentProtection from './components/ContentProtection';
@@ -77,37 +85,32 @@ const PublicLayout = () => {
     </>
   );
 };
-import { domAnimation, LazyMotion } from 'framer-motion';
-
 // ─── App ─────────────────────────────────────────────────────────────────────
 function App() {
   return (
-    <HelmetProvider>
-    <AuthProvider>
-      <LazyMotion features={domAnimation}>
-        <SmoothScroll>
-          <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-            <ScrollToTop />
-            <ContentProtection />
+    <LazyMotion features={domAnimation}>
+      <SmoothScroll>
+        <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <ScrollToTop />
+          <ContentProtection />
 
-            <Suspense fallback={<LoadingSpinner />}>
-              <Routes>
+          <Suspense fallback={<LoadingSpinner />}>
+            <Routes>
 
-                {/* ── Public pages (share Navbar + Footer via PublicLayout) ── */}
-                <Route element={<PublicLayout />}>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/portfolio" element={<Portfolio />} />
-                  <Route path="/news" element={<News />} />
-                  <Route path="/procedure" element={<Procedure />} />
-                  <Route path="/contact" element={<Contact />} />
-                </Route>
+              {/* ── Public pages (share Navbar + Footer via PublicLayout, zero firebase/auth load) ── */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/portfolio" element={<Portfolio />} />
+                <Route path="/news" element={<News />} />
+                <Route path="/procedure" element={<Procedure />} />
+                <Route path="/contact" element={<Contact />} />
+              </Route>
 
-                {/* ── Admin login — two aliases, no layout wrapper ── */}
+              {/* ── Admin routes (AuthProvider & firebase/auth loaded only when visiting admin) ── */}
+              <Route element={<AdminAuthLayout />}>
                 <Route path="/admin" element={<AdminLogin />} />
                 <Route path="/control-panel-9x7k2-hidden" element={<AdminLogin />} />
-
-                {/* ── Protected dashboard ── */}
                 <Route
                   path="/dashboard"
                   element={
@@ -116,14 +119,13 @@ function App() {
                     </ProtectedRoute>
                   }
                 />
+              </Route>
 
-              </Routes>
-            </Suspense>
-          </Router>
-        </SmoothScroll>
-      </LazyMotion>
-    </AuthProvider>
-    </HelmetProvider>
+            </Routes>
+          </Suspense>
+        </Router>
+      </SmoothScroll>
+    </LazyMotion>
   );
 }
 

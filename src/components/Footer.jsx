@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
 
@@ -53,7 +53,7 @@ const Footer = () => {
                 { icon: <FaInstagram size={16} />, label: "Instagram", href: "https://www.instagram.com/greenrealmlandscape/" },
                 { icon: <FaFacebookF size={16} />, label: "Facebook",  href: "https://www.facebook.com/greenrealmlandscape" },                { icon: <FaLinkedinIn size={16} />, label: "LinkedIn",  href: "https://in.linkedin.com/company/green-realm-landscape" },
               ].map(({ icon, label, href }) => (
-                <a key={label} href={href} title={label}
+                <a key={label} href={href} title={label} aria-label={label}
                   target={href !== "#" ? "_blank" : undefined}
                   rel={href !== "#" ? "noopener noreferrer" : undefined}
                   style={{
@@ -133,9 +133,9 @@ const Footer = () => {
               { txt: "Privacy Policy", to: "/procedure" },
             ].map(({ txt, to }) => (
               <Link key={txt} to={to}
-                style={{ fontSize: "12px", color: "#9ca3af", textDecoration: "none", transition: "color 0.2s" }}
+                style={{ fontSize: "12px", color: "#4b5563", textDecoration: "none", transition: "color 0.2s" }}
                 onMouseEnter={e => e.currentTarget.style.color = "#0f172a"}
-                onMouseLeave={e => e.currentTarget.style.color = "#9ca3af"}
+                onMouseLeave={e => e.currentTarget.style.color = "#4b5563"}
               >{txt}</Link>
             ))}
           </div>
