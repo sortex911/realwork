@@ -18,8 +18,7 @@ const Home = () => {
   const containerRef = useRef(null);
   const [news, setNews] = useState([]);
   const [services, setServices] = useState([]);
-  const [firstComplete, setFirstComplete] = useState(true);
-  const isMobile = useMediaQuery('(max-width: 768px)');
+    const isMobile = useMediaQuery('(max-width: 768px)');
 
   // Fetch recent news
   useEffect(() => {
@@ -116,17 +115,17 @@ const Home = () => {
           playsInline={true}
         />
         <FadeUp className="hero-content" ref={containerRef} style={{ position: 'relative', background: 'transparent' }}>
-          <h1 className="hero-title" style={{ color: '#ffffff', textAlign: 'left', width: '100%' }}>{!isMobile && firstComplete ? (
+          <h1 className="hero-title" style={{ color: '#ffffff', textAlign: 'left', width: '100%' }}>{
               <Typewriter
                 words={['Let’s celebrate landscape']}
-                speed={100}
+                speed={80}
                 delayBetweenWords={1000}
                 loop={false}
                 cursor={true}
                 cursorChar="_"
                 mode="typewriter"
               />
-            ) : (<span>Let's celebrate landscape</span>)}</h1>
+            }</h1>
         </FadeUp>
       </div>
 
