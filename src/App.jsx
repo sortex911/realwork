@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Outlet, useLocation } from 'react-router-dom';
-import { domAnimation, LazyMotion } from 'framer-motion';
+import { LazyMotion } from 'framer-motion';
+
+const loadMotionFeatures = () => import('./lib/motionFeatures').then((res) => res.default);
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -88,7 +90,7 @@ const PublicLayout = () => {
 // ─── App ─────────────────────────────────────────────────────────────────────
 function App() {
   return (
-    <LazyMotion features={domAnimation}>
+    <LazyMotion features={loadMotionFeatures}>
       <SmoothScroll>
         <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />

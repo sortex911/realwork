@@ -22,13 +22,15 @@ export default defineConfig({
         passes: 2,
       },
       mangle: true,
+      format: {
+        comments: false,
+      },
     },
     rollupOptions: {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-helmet-async'],
           'vendor-firebase': ['firebase/app', 'firebase/firestore'],
-          'vendor-motion': ['framer-motion'],
           'vendor-icons': ['react-icons', 'lucide-react'],
           'vendor-utils': ['lenis', 'gsap', '@gsap/react'],
         },

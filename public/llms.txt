@@ -1,0 +1,16 @@
+# Green Realm Landscape
+
+> Kerala's premier landscape architecture firm specializing in tropical landscaping, butterfly gardens, Miyawaki forests, terrace gardens, and sustainable outdoor ecosystems.
+
+## Pages
+- [Home](https://www.greenrealmlandscape.com/): Overview of Green Realm Landscape, our story, services, recent news, and client testimonials.
+- [About](https://www.greenrealmlandscape.com/about): Our history since 2012, founders, multidisciplinary team, and philosophy.
+- [Portfolio](https://www.greenrealmlandscape.com/portfolio): Completed residential, hospitality, and commercial landscape architecture projects across Kerala and Bangalore.
+- [News](https://www.greenrealmlandscape.com/news): Recent publications, media interviews, and online features.
+- [Procedure](https://www.greenrealmlandscape.com/procedure): Landscape consultation, execution, maintenance workflow, planning methodology, and company profile.
+- [Contact](https://www.greenrealmlandscape.com/contact): Office locations in Kochi, Thrissur, and Bangalore, plus contact email and phone.
+
+## Contact
+- Email: greenrealmlandscape@gmail.com
+- Phone: +91 90720 47272
+- Locations: Kochi, Thrissur, Bangalore

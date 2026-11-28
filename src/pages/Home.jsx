@@ -107,7 +107,7 @@ const Home = () => {
           src="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto,f_auto/v1778673236/Videoo_27.m4v_1_vqkyfp.mp4"
           mobileSrc="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:eco,f_mp4,w_540,br_800k/v1778670424/mobilehero_r0yhwd.mp4"
           poster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:good,f_webp,w_1280,so_0/v1778673236/Videoo_27.m4v_1_vqkyfp.webp"
-          mobilePoster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:eco,f_webp,w_540,so_0/v1778670424/mobilehero_r0yhwd.webp"
+          mobilePoster="https://res.cloudinary.com/daivsnmcc/video/upload/q_auto:low,f_webp,w_480,so_0/v1778670424/mobilehero_r0yhwd.webp"
           className="hero-bg"
           priority={true}
           autoPlay={true}

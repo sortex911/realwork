@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Green Realm Landscape",
+    "identifier": "www.greenrealmlandscape.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.greenrealmlandscape.com:docs:llms",
+      "displayName": "Green Realm Landscape Documentation",
+      "type": "text/markdown",
+      "url": "https://www.greenrealmlandscape.com/llms.txt",
+      "representativeQueries": [
+        "Green Realm Landscape services and portfolio",
+        "Best landscape architects in Kerala",
+        "Tropical landscaping and butterfly garden design"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.greenrealmlandscape.com:site:sitemap",
+      "displayName": "Green Realm Landscape Sitemap",
+      "type": "application/xml",
+      "url": "https://www.greenrealmlandscape.com/sitemap.xml",
+      "representativeQueries": [
+        "Green Realm Landscape website pages",
+        "Contact Green Realm Landscape Kochi Thrissur Bangalore"
+      ]
+    }
+  ]
+}
